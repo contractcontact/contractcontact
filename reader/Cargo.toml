@@ -1,0 +1,10 @@
+[package]
+name = "contractcontact"
+description = "Reads the security contact that a Stellar contract carries"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+# Not on crates.io yet: the format is still a draft.
+publish = false

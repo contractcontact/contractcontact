@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = ["reader", "helper"]
+# The example is a contract. It needs the wasm32v1-none target, so it is built
+# on its own and does not slow down everyone else's tests.
+exclude = ["examples/vault"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.84"
+license = "Apache-2.0"
+repository = "https://github.com/contractcontact/contractcontact"

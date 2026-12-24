@@ -4,9 +4,22 @@ Thank you for helping. You should be able to go from this page to a useful first
 
 ## Set up
 
-There is no code to run yet. Read the README, then comment on an issue or open one to discuss the design.
+You need [Rust](https://rustup.rs/) 1.84 or newer.
 
-The most useful contribution now is your opinion on the [draft format](README.md#draft-format), above all if you write contracts or report security problems. The first version will be written in Rust.
+```bash
+cargo test --workspace
+cargo run -q -p contractcontact -- --sample
+```
+
+Run `cargo fmt --all` and `cargo clippy --workspace --all-targets` before you push. To build the example contract you also need `rustup target add wasm32v1-none`.
+
+Your opinion on the [draft](standard/README.md) is as useful as code, above all if you write contracts or report security problems.
+
+### Change the format
+
+1. Agree on the change in an issue first.
+2. Update `standard/README.md`, the reader and the helper together.
+3. Add a valid and an invalid case to `testdata/make.py`, then run `python3 testdata/make.py`.
 
 ## Pick an issue
 

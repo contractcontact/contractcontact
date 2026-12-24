@@ -2,13 +2,13 @@
 
 **A simple, shared way for a Stellar contract to say who to contact about a security problem.**
 
-![Status](https://img.shields.io/badge/status-design%20stage-orange.svg) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+![Status](https://img.shields.io/badge/status-early%20version-yellow.svg) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-> **Status:** design stage. There is no working code yet, and the format below is a first draft for discussion. It is **not** an accepted Stellar standard.
+> **Status:** the reader and the Rust helper work. The format is a first draft for discussion and is **not** an accepted Stellar standard, so do not use it in a real contract yet.
 
 ## Contents
 
-[Problem](#the-problem) · [Solution](#the-solution) · [Draft format](#draft-format) · [How it will work](#how-it-will-work) · [Try it by hand](#try-the-idea-by-hand) · [Roadmap](#roadmap) · [Contributing](#contributing)
+[Problem](#the-problem) · [Solution](#the-solution) · [Quick start](#quick-start) · [Draft format](#draft-format) · [How it works](#how-it-works) · [Roadmap](#roadmap) · [Contributing](#contributing)
 
 ## The problem
 
@@ -24,31 +24,74 @@ Put the contact inside the contract itself. It then travels with the code, and a
 
 Stellar already has the right place. [SEP-46](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0046.md) lets a contract carry small key and value notes, and leaves it to other standards to agree on key names. That agreement is what is missing, and it is what this project proposes.
 
-This repository will hold three things:
+This repository holds three things:
 
 1. **The draft standard:** which keys to use and what they mean
 2. **A Rust helper:** adds the notes and catches mistakes while the contract is being built
 3. **A reader:** shows the contact for a contract address or file
 
+## Quick start
+
+You need [Rust](https://rustup.rs/) 1.84 or newer. No account or key is needed.
+
+```bash
+git clone https://github.com/contractcontact/contractcontact
+cd contractcontact
+cargo run -q -p contractcontact -- --sample
+```
+
+```text
+found
+  contact  mailto:security@example.org
+  policy   https://example.org/security
+  expires  2027-12-31
+  This is what the author claims. It does not prove who they are.
+```
+
+### Read a live contract
+
+Download it with the [Stellar CLI](https://developers.stellar.org/docs/tools/cli), then read the file. Almost every contract will say `missing` today, because the format is new.
+
+```bash
+stellar contract fetch --id <CONTRACT> --network mainnet --out-file contract.wasm
+cargo run -q -p contractcontact -- contract.wasm
+```
+
+| Exit code | Meaning |
+|---|---|
+| 0 | A valid contact was found |
+| 1 | The contact is missing, expired or invalid |
+| 2 | Wrong usage, or the file could not be read |
+
+### Add a contact to a contract
+
+```rust
+contractcontact_helper::security_contact!(
+    contact: "mailto:security@example.org",
+    policy: "https://example.org/security",
+    expires: "2027-12-31",
+);
+```
+
+A badly written contact stops the build with a clear message. [examples/vault](examples/vault) is a complete contract that does this. The crates are not on crates.io while the format is a draft.
+
 ## Draft format
 
-Everything here is open to change.
+The full draft, with rules for authors and readers, is in [standard/README.md](standard/README.md). Everything is open to change.
 
 | Key | Required | Example | Purpose |
 |---|---|---|---|
 | `security_contact` | Yes | `mailto:security@example.org` | Where to send a private report |
 | `security_policy` | No | `https://example.org/security` | Rules, and whether rewards exist |
-| `security_expires` | No | `2027-12-31` | When to stop trusting this contact |
-| `source_code` | No | `https://github.com/example/contract` | Where to read the code |
+| `security_expires` | No | `2027-12-31` | The last day to trust this contact |
 
 Questions we need to answer together:
 
-- Should a contact be a web link, so that it can change without upgrading the contract?
-- What should a reader do when a contact has expired?
-- How should several contacts be written?
-- Do any of these keys overlap with an existing Stellar proposal?
+- Should several contacts be possible, and how are they written?
+- If there is no contact, should a reader look at the project's website?
+- Should an expired contact be shown at all?
 
-## How it will work
+## How it works
 
 ```mermaid
 flowchart LR
@@ -63,6 +106,8 @@ flowchart LR
 ### Decisions and why
 
 - **Build on SEP-46.** Existing tools can already read these notes, so there is less to invent and less to maintain.
+- **No key for the source code.** An earlier version of this draft had one. [SEP-55](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0055.md) already proposes `source_repo` for that, and two names for one thing would help nobody.
+- **Doubt means invalid.** Two contacts, a hidden character or a link with a user name in it are refused. An attacker could use each of them to show different things to different people.
 - **Few keys.** A form that takes one minute gets filled in. Only the contact is required.
 - **Check at build time.** A typing mistake in a deployed contract can be expensive to fix.
 - **Public by design.** Anything placed in a contract can be read by everyone and may stay readable forever. Use a team address, never a personal one.
@@ -71,52 +116,32 @@ flowchart LR
 
 Anybody can write any contact into their own contract. The notes say what the author **claims**. They do not prove who the author is, and they do not mean that the contract is safe.
 
-## Try the idea by hand
-
-The Soroban Rust SDK can already add notes to a contract:
-
-```rust
-use soroban_sdk::contractmeta;
-
-contractmeta!(key = "security_contact", val = "mailto:security@example.org");
-```
-
-The [Stellar CLI](https://developers.stellar.org/docs/tools/cli) can read them back:
-
-```bash
-stellar contract info meta --wasm contract.wasm
-```
-
-What is missing is agreement on the names, a check for mistakes, and a tool that turns the answer into "contact these people".
-
-## First version
-
-It is finished when all of these are true:
-
-- [ ] The draft explains every key with a valid and an invalid example.
-- [ ] A sample contract carries a contact, and the reader prints it.
-- [ ] The helper refuses a badly written contact with a clear message.
-- [ ] The reader handles four cases: valid, missing, expired and badly written.
-- [ ] Everything runs on a saved contract file without a network.
-
-Planned layout:
+## Project structure
 
 ```text
-standard/        the draft and its examples
-helper/          Rust crate for contract authors
-reader/          command-line reader
-examples/        small sample contract
-testdata/        contract files with good and bad notes
+standard/        the draft: rules for authors and readers
+reader/          Rust library and command line (no dependencies)
+helper/          Rust macro for contract authors (no dependencies)
+examples/vault/  a small contract that uses the helper
+testdata/        contract files, and the answer each must give
 ```
 
-Planned language: Rust, because Stellar contracts are written in it.
+## Tests
+
+```bash
+cargo test --workspace
+```
+
+- Every file in `testdata/` must give the answer in `expected.json`. Readers in other languages use the same files.
+- The helper and the reader are tested against each other, so that a contact that builds is also a contact that reads.
+- GitHub also builds the example contract, reads the contact back, and checks that a bad contact stops the build.
 
 ## Roadmap
 
 | Stage | Work |
 |---|---|
-| 1. Agree | Discuss the draft in issues and settle the keys |
-| 2. Prove it | Sample contract, helper and reader |
+| 1. Prove it (done) | Sample contract, helper and reader |
+| 2. Agree (now) | Discuss the draft in issues and settle the keys |
 | 3. Propose it | Submit to the [Stellar proposal process](https://github.com/stellar/stellar-protocol/tree/master/ecosystem) |
 | 4. Spread it | [JavaScript reader](https://github.com/contractcontact/contractcontact-js), wallets and explorers |
 | 5. Measure | Count how many live contracts have a contact |

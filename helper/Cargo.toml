@@ -1,0 +1,13 @@
+[package]
+name = "contractcontact-helper"
+description = "Adds a security contact to a Stellar contract and checks it while building"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dev-dependencies]
+# Used only to test that both crates accept and refuse the same contacts.
+contractcontact = { path = "../reader" }
