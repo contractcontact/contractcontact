@@ -11,7 +11,7 @@ cargo test --workspace
 cargo run -q -p contractcontact -- --sample
 ```
 
-Run `cargo fmt --all` and `cargo clippy --workspace --all-targets` before you push. To build the example contract you also need `rustup target add wasm32v1-none`.
+Run `cargo fmt --all` and `cargo clippy --workspace --all-targets` before you push. To build the example contract you also need `rustup target add wasm32v1-none` and the [Stellar CLI](https://developers.stellar.org/docs/tools/cli). Then run `stellar contract build` in `examples/vault`.
 
 Your opinion on the [draft](standard/README.md) is as useful as code, above all if you write contracts or report security problems.
 

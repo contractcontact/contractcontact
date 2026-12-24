@@ -26,7 +26,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: rustup toolchain install stable --profile minimal --target wasm32v1-none && rustup default stable
-      - run: cargo build --release --target wasm32v1-none --locked
+      # soroban-sdk refuses to build a contract without the Stellar CLI.
+      - uses: stellar/stellar-cli@v30.0.0
+      - run: stellar contract build --locked
         working-directory: examples/vault
       - run: |
           cargo run -q -p contractcontact -- examples/vault/target/wasm32v1-none/release/vault.wasm | tee out.txt
@@ -36,5 +38,5 @@ jobs:
         working-directory: examples/vault
         run: |
           sed -i 's/mailto:security@example.org/security@example.org/' src/lib.rs
-          ! cargo build --release --target wasm32v1-none --locked 2> error.txt
+          ! stellar contract build --locked 2> error.txt
           grep -q 'security contact must be' error.txt
