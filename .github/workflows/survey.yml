@@ -1,0 +1,51 @@
+name: Survey
+
+# Counts all contracts once a week, and when the survey itself changes.
+on:
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["survey/**", ".github/workflows/survey.yml"]
+
+permissions:
+  contents: read
+
+concurrency: survey
+
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      # Buckets never change, so parts of an earlier survey are still right.
+      # They are kept apart for each version of the code that wrote them.
+      - uses: actions/cache@v4
+        with:
+          path: survey/work
+          key: parts-${{ hashFiles('survey/src/**', 'reader/src/**') }}-${{ github.run_id }}
+          restore-keys: parts-${{ hashFiles('survey/src/**', 'reader/src/**') }}-
+      - run: rm -f survey/work/state.json
+      - run: survey/run.sh > result.json
+      - name: Show the result
+        run: |
+          cat result.json
+          { echo '```json'; cat result.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Known code is among what was read
+        run: |
+          # The code of a contract that auditmatch rebuilt from public source.
+          # If it is missing, the survey does not see everything.
+          grep -qh "^code 5db738b05d9148128a240b0e2c1cb935c2805192bf98a579421aacda364c8dae [a-z]* " survey/work/*.part
+      - name: Forget parts that are no longer needed
+        run: |
+          cd survey/work
+          jq -r '.currentBuckets[] | .curr, .snap' state.json > keep
+          for f in *.part; do grep -q "${f%.part}" keep || rm "$f"; done
+          rm keep
+      - uses: actions/upload-artifact@v4
+        with:
+          name: survey
+          path: result.json

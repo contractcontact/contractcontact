@@ -14,6 +14,7 @@ mod meta;
 mod wasm;
 
 pub use date::Date;
+pub use meta::Note;
 
 /// The keys defined by the draft in `standard/README.md`.
 pub const CONTACT: &str = "security_contact";
@@ -76,10 +77,15 @@ impl Reading {
     }
 }
 
+/// All SEP-46 notes in a contract file, as they are. Nothing in them is checked.
+pub fn notes(wasm: &[u8]) -> Result<Vec<Note>, String> {
+    wasm::meta_section(wasm).and_then(|section| meta::entries(&section))
+}
+
 /// Reads the contact from a contract file. `today` is passed in so that the
 /// answer does not depend on when a test runs.
 pub fn read(wasm: &[u8], today: Date) -> Reading {
-    let entries = match wasm::meta_section(wasm).and_then(|section| meta::entries(&section)) {
+    let entries = match notes(wasm) {
         Ok(entries) => entries,
         Err(problem) => return Reading::invalid(problem),
     };

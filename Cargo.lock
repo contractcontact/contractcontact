@@ -12,3 +12,10 @@ version = "0.1.0"
 dependencies = [
  "contractcontact",
 ]
+
+[[package]]
+name = "contractcontact-survey"
+version = "0.1.0"
+dependencies = [
+ "contractcontact",
+]

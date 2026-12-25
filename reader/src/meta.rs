@@ -1,9 +1,10 @@
 //! Reads the notes themselves. Each one is an `SCMetaEntry` in Stellar's XDR
 //! format: the number 0, then a key and a value.
 
-type Entry = (Vec<u8>, Vec<u8>);
+/// The key and the value of one note.
+pub type Note = (Vec<u8>, Vec<u8>);
 
-pub fn entries(mut rest: &[u8]) -> Result<Vec<Entry>, String> {
+pub fn entries(mut rest: &[u8]) -> Result<Vec<Note>, String> {
     let mut out = Vec::new();
     while !rest.is_empty() {
         match u32(&mut rest)? {

@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["reader", "helper"]
+members = ["reader", "helper", "survey"]
 # The example is a contract. It needs the wasm32v1-none target, so it is built
 # on its own and does not slow down everyone else's tests.
 exclude = ["examples/vault"]
