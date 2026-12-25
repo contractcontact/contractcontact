@@ -2,7 +2,7 @@
 
 **A simple, shared way for a Stellar contract to say who to contact about a security problem.**
 
-[![CI](https://github.com/contractcontact/contractcontact/actions/workflows/ci.yml/badge.svg)](https://github.com/contractcontact/contractcontact/actions/workflows/ci.yml) ![Status](https://img.shields.io/badge/status-early%20version-yellow.svg) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![CI](https://github.com/contractcontact/contractcontact/actions/workflows/ci.yml/badge.svg)](https://github.com/contractcontact/contractcontact/actions/workflows/ci.yml) [![Malware check](https://github.com/contractcontact/contractcontact/actions/workflows/malware.yml/badge.svg)](https://github.com/contractcontact/contractcontact/actions/workflows/malware.yml) ![Status](https://img.shields.io/badge/status-early%20version-yellow.svg) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 > **Status:** the reader and the Rust helper work. The format is a first draft for discussion and is **not** an accepted Stellar standard, so do not use it in a real contract yet.
 
