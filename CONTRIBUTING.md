@@ -21,6 +21,8 @@ Your opinion on the [draft](standard/README.md) is as useful as code, above all 
 2. Update `standard/README.md`, the reader and the helper together.
 3. Add a valid and an invalid case to `testdata/make.py`, then run `python3 testdata/make.py`.
 
+Then read [docs/architecture.md](docs/architecture.md). It shows which files to change for common tasks.
+
 ## Pick an issue
 
 1. Choose an open issue that is not assigned and does not depend on an unfinished one.

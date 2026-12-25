@@ -2,7 +2,7 @@
 
 **A simple, shared way for a Stellar contract to say who to contact about a security problem.**
 
-![Status](https://img.shields.io/badge/status-early%20version-yellow.svg) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![CI](https://github.com/contractcontact/contractcontact/actions/workflows/ci.yml/badge.svg)](https://github.com/contractcontact/contractcontact/actions/workflows/ci.yml) ![Status](https://img.shields.io/badge/status-early%20version-yellow.svg) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 > **Status:** the reader and the Rust helper work. The format is a first draft for discussion and is **not** an accepted Stellar standard, so do not use it in a real contract yet.
 
@@ -28,7 +28,15 @@ This repository holds three things:
 
 1. **The draft standard:** which keys to use and what they mean
 2. **A Rust helper:** adds the notes and catches mistakes while the contract is being built
-3. **A reader:** shows the contact for a contract address or file
+3. **A reader:** shows the contact in a contract file
+
+## Who it is for
+
+| Person | Question it answers |
+|---|---|
+| Contract author | How do I make sure that a warning reaches me? |
+| Security researcher | Who do I tell about this flaw, in private? |
+| Wallet or explorer | Can I show a security contact next to a contract? |
 
 ## Quick start
 
@@ -98,7 +106,7 @@ flowchart LR
     A[Contract author] -->|adds contact| B[Rust helper<br/>checks the format]
     B --> C[Contract file<br/>with SEP-46 notes]
     C --> D[Stellar network]
-    E[Security researcher] -->|contract address| F[reader]
+    E[Security researcher] -->|downloads the contract file| F[reader]
     D --> F
     F --> G[Private contact]
 ```
@@ -116,6 +124,15 @@ flowchart LR
 
 Anybody can write any contact into their own contract. The notes say what the author **claims**. They do not prove who the author is, and they do not mean that the contract is safe.
 
+## What works and what does not
+
+| Works now | Not yet |
+|---|---|
+| Adding a contact with the Rust helper, checked while the contract is built | Agreement on the draft from anybody outside this project |
+| Reading it back, with four clear results | Reading a live contract by its address. The Stellar CLI downloads the file first |
+| The same answers in Rust and [JavaScript](https://github.com/contractcontact/contractcontact-js) | Published packages on crates.io and npm |
+| Refusing damaged files and misleading links | Helpers for other contract languages |
+
 ## Project structure
 
 ```text
@@ -125,6 +142,8 @@ helper/          Rust macro for contract authors (no dependencies)
 examples/vault/  a small contract that uses the helper
 testdata/        contract files, and the answer each must give
 ```
+
+[docs/architecture.md](docs/architecture.md) explains how the parts work together, what happens when something fails, and which files to change for common tasks.
 
 ## Tests
 
