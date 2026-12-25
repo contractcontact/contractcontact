@@ -1,0 +1,47 @@
+{
+  "network": "mainnet",
+  "ledger": 66188223,
+  "date": "2026-12-25",
+  "codes": {
+    "total": 2249,
+    "in_use": 1787,
+    "found": 0,
+    "missing": 2249,
+    "expired": 0,
+    "invalid": 0,
+    "unreadable": 0
+  },
+  "contracts": {
+    "total": 73035,
+    "with_contact": 0,
+    "asset": 562,
+    "borrowed_code": 0,
+    "archived_code": 116
+  },
+  "other_notes": {
+    "another_contact": 0,
+    "source_repo": 227,
+    "home_domain": 88
+  },
+  "common_notes": [
+    { "note": "rssdkver", "codes": 2212 },
+    { "note": "rsver", "codes": 2212 },
+    { "note": "cliver", "codes": 1599 },
+    { "note": "rssdk_spec_shaking", "codes": 762 },
+    { "note": "source_repo", "codes": 227 },
+    { "note": "binver", "codes": 176 },
+    { "note": "home_domain", "codes": 88 },
+    { "note": "license", "codes": 81 },
+    { "note": "Description", "codes": 80 },
+    { "note": "copyright", "codes": 70 },
+    { "note": "name", "codes": 58 },
+    { "note": "desc", "codes": 36 },
+    { "note": "scaffold_version", "codes": 32 },
+    { "note": "sep", "codes": 21 },
+    { "note": "bldimg", "codes": 20 },
+    { "note": "bldopt", "codes": 20 },
+    { "note": "source_sha256", "codes": 20 },
+    { "note": "version", "codes": 20 },
+    { "note": "repo", "codes": 11 }
+  ]
+}

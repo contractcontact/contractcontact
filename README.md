@@ -16,6 +16,8 @@ Suppose you find a flaw in a contract that holds people's money. All you have is
 
 You could post in a public chat, but attackers read those too. You could search for the team and hope you find the right one. Meanwhile the money is at risk.
 
+**We counted, and no contract on Stellar's main network carries a contact.** On 25 December 2026 there were 73,035 contracts with 2,249 different pieces of code stored, and none had one. [How we counted](survey/README.md)
+
 Websites solved this with [`security.txt`](https://www.rfc-editor.org/rfc/rfc9116), a small file in a known place. Solana programs have [`solana-security-txt`](https://docs.rs/solana-security-txt/). We looked through Stellar's proposals and documentation in December 2026 and found no equivalent.
 
 ## The solution
@@ -140,6 +142,7 @@ standard/        the draft: rules for authors and readers
 reader/          Rust library and command line (no dependencies)
 helper/          Rust macro for contract authors (no dependencies)
 examples/vault/  a small contract that uses the helper
+survey/          counts how many live contracts have a contact
 testdata/        contract files, and the answer each must give
 ```
 
@@ -163,7 +166,7 @@ cargo test --workspace
 | 2. Agree (now) | Discuss the draft in issues and settle the keys |
 | 3. Propose it | Submit to the [Stellar proposal process](https://github.com/stellar/stellar-protocol/tree/master/ecosystem) |
 | 4. Spread it | [JavaScript reader](https://github.com/contractcontact/contractcontact-js), wallets and explorers |
-| 5. Measure | Count how many live contracts have a contact |
+| 5. Measure (first count done) | [Count how many live contracts have a contact](survey/README.md), every week |
 
 ## Similar work
 

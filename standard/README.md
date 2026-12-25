@@ -38,6 +38,10 @@ A reader must treat every value as untrusted text, and must say that a contact i
 
 [testdata/expected.json](../testdata/expected.json) lists files and the answer each must give. A reader that follows this draft passes all of them.
 
+## Why this is needed
+
+In December 2026 we read all contract code stored on the main network: 2,249 different pieces. None had a contact under any name. 88 had a `home_domain`, which matters for question 2 below. [The survey](../survey/README.md) can be repeated by anybody.
+
 ## Related proposals
 
 - [SEP-46](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0046.md) defines how notes are stored. It leaves key names to other proposals.

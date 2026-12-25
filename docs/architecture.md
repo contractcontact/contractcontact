@@ -10,6 +10,7 @@ This repository holds a draft standard, a helper that writes a contact into a co
 | `helper/` | The macro `security_contact!` and the checks behind it | While a contract is being built |
 | `reader/` | The library function `read` and the command line | On anybody's computer |
 | `examples/vault/` | A small contract that uses the helper | On Stellar |
+| `survey/` | Reads the whole state of the network and counts contacts. Uses the reader | Once a week on GitHub, or on anybody's computer |
 | `testdata/` | Contract files, and the answer each must give | In the tests |
 
 The helper and the reader share no code. The helper's checks must work inside the Rust compiler (`const fn`), where most of the standard library is not available. A test runs both on the same values, so that they cannot drift apart.
@@ -43,8 +44,21 @@ flowchart LR
 
 Exit codes: `0` a valid contact, `1` missing, expired or invalid, `2` wrong usage or an unreadable file.
 
+## The survey
+
+```mermaid
+flowchart LR
+    A[state files of<br/>the network] --> B[bucket.rs<br/>contracts and code]
+    B --> C[part.rs<br/>one small text file<br/>for each state file]
+    C --> D[count.rs<br/>newest entry wins]
+    D --> E[totals]
+```
+
+The network keeps its state in files of different age. An entry in a newer file replaces the same entry in an older one, so the parts are put together newest first.
+
 ## What must stay true
 
+- The survey shows totals and never a contract.
 - Doubt means `invalid`. The reader never picks one of two answers.
 - A damaged file never crashes the reader.
 - The output says that a contact is a claim, not proof of who the author is.
@@ -58,6 +72,7 @@ Exit codes: `0` a valid contact, `1` missing, expired or invalid, `2` wrong usag
 | Add a test file | `testdata/make.py` and `testdata/expected.json`. [contractcontact-js](https://github.com/contractcontact/contractcontact-js) then copies them |
 | Add a key | The same as for a rule. Please say why the three existing keys are not enough |
 | Change what the command prints | `reader/src/main.rs` |
+| Change what the survey counts | `survey/src/part.rs` for what is kept, `survey/src/count.rs` for the totals |
 | Write a reader in another language | A new repository that passes every file in `testdata/` |
 
 ## Before you change a rule
